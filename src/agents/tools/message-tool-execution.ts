@@ -567,7 +567,7 @@ function* createMessageToolSteps(
       }
       // Channel actions cannot always see the trusted turn context, so a progress
       // send also carries this host-set marker; any model-supplied copy was removed.
-      const actionParams = {
+      const actionParams: Record<string, unknown> = {
         ...params,
         ...(actionIdempotencyKey ? { idempotencyKey: actionIdempotencyKey } : {}),
         ...(action === "send" && sourceReplyFinal === false
